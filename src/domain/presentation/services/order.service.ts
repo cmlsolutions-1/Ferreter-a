@@ -115,7 +115,8 @@ export class OrderService {
       if (!prices) throw CustomError.notFound('No se encontraron precios para el producto');
       let offer = await this.offerService.validateOffersForOrder(item.idProduct, item.quantity);
 
-      baseByUnit = prices / 1.19;
+      const taxRate = (await this.productService.getTaxPercentage(item.idProduct)) / 100;
+      baseByUnit = prices / (1 + taxRate);
       taxByUnit = prices - baseByUnit;
 
       let discounsByItem = 0;
@@ -128,7 +129,7 @@ export class OrderService {
         });
 
         subTotal = (baseByUnit * item.quantity) - discounsByItem;
-        tax = subTotal * 0.19;
+        tax = subTotal * taxRate;
         total = (subTotal + tax);
       }
       else {

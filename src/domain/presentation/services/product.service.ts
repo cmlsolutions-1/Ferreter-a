@@ -315,6 +315,17 @@ export class ProductService {
         return priceObj ? priceObj.PosValue : null;
     }
 
+    public async getTaxPercentage(productId: string): Promise<number> {
+        const product = await ProductModel.findById(productId)
+            .select('taxPercentage')
+            .lean();
+        if (!product) {
+            throw CustomError.notFound('Producto no encontrado');
+        }
+        const percentage = Number(product.taxPercentage);
+        return Number.isNaN(percentage) ? 19 : percentage;
+    }
+
     public async validateProductsExist(productIds: string[]) {
         const products = await ProductModel.find({ _id: { $in: productIds }, isActive: true }).select('_id').lean();
         const foundProductIds = products.map(p => p._id.toString());

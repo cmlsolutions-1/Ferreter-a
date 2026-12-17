@@ -80,6 +80,11 @@ export class SysCafeService {
                     UpdateDate: fechaSincronizacion
                 };
 
+                const piva = Number(art.tariva?.piva);
+                if (art.tariva && !Number.isNaN(piva)) {
+                    producto.taxPercentage = piva;
+                }
+
                 if (art.cantembala !== null && art.cantembala !== undefined && art.cantembala !== "") {
                     producto.package = [
                         {

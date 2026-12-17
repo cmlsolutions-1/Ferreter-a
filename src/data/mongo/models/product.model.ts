@@ -59,6 +59,10 @@ const productSchema = new mongoose.Schema({
     },
 
     brand: brandSchema,
+    taxPercentage: {
+        type: Number,
+        default: 19
+    },
     isActive: {
         type: Boolean,
         default: true
