@@ -1,5 +1,5 @@
 import { ImageDto } from "../Image/image.dto";
-import { ProductPackageDto, ProductPriceDto } from "./sub-dto-anidados";
+import { ProductPackageDto, ProductPriceDto, getProductTaxPercentage } from "./sub-dto-anidados";
 
 export class ListProductDto {
   constructor(
@@ -12,6 +12,7 @@ export class ListProductDto {
     public precios: ProductPriceDto[],
     public packages: any[],
     public stock: number,
+    public iva: number,
     public brand?: any,
     public isFavorite?: boolean,
   ) {}
@@ -27,6 +28,7 @@ export class ListProductDto {
       ProductPriceDto.fromModelArray(model.prices || []),
       model.package ,
       model.platformStock || 0,
+      getProductTaxPercentage(model),
       model.brand || null,
       model.isFavorite || false,
     );

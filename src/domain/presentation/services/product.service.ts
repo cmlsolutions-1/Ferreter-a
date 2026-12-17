@@ -6,6 +6,7 @@ import { ListProductDto } from '../../dtos/product/list-product.dto';
 import { GetProductByIdDto } from '../../dtos/product/get-by-id-product';
 import { ListProductByCategoryDto } from '../../dtos/product/list-producto-category.dto';
 import { FilterProductDto } from '../../dtos/product/filter-product.dto';
+import { getProductTaxPercentage } from '../../dtos/product/sub-dto-anidados';
 import mongoose from 'mongoose';
 import { CategoryService } from './category.service';
 import { PriceCategoryModel } from '../../../data/mongo/models/priceCategory.model';
@@ -322,8 +323,7 @@ export class ProductService {
         if (!product) {
             throw CustomError.notFound('Producto no encontrado');
         }
-        const percentage = Number(product.taxPercentage);
-        return Number.isNaN(percentage) ? 19 : percentage;
+        return getProductTaxPercentage(product);
     }
 
     public async validateProductsExist(productIds: string[]) {

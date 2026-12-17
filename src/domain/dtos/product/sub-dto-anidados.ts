@@ -48,3 +48,9 @@ export class ProductStockDto {
     return models.map(model => this.fromModel(model));
   }
 }
+
+/** Porcentaje de IVA del producto; los que aún no se han sincronizado con tariva.piva usan 19 */
+export const getProductTaxPercentage = (model: any): number => {
+  const value = Number(model?.taxPercentage);
+  return model?.taxPercentage !== null && model?.taxPercentage !== undefined && Number.isFinite(value) ? value : 19;
+};

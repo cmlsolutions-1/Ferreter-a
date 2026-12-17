@@ -1,5 +1,5 @@
 import { ImageDto } from "../Image/image.dto";
-import { ProductPriceDto } from "./sub-dto-anidados";
+import { ProductPriceDto, getProductTaxPercentage } from "./sub-dto-anidados";
 import { ProductPackageDto } from "./sub-dto-anidados";
 import { ProductStockDto } from "./sub-dto-anidados";
 
@@ -14,6 +14,7 @@ export class GetProductByIdDto {
     public precios: ProductPriceDto[],
     public packages: any[],
     public stock: number,
+    public iva: number,
     public brand?: any,
     public isFavorite?: boolean,
   ) {}
@@ -29,6 +30,7 @@ export class GetProductByIdDto {
       ProductPriceDto.fromModelArray(model.prices || []),
       model.package || [],
       model.platformStock || 0,
+      getProductTaxPercentage(model),
       model.brand || null,
       model.isFavorite || false,
     );
